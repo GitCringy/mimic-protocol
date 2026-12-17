@@ -17,7 +17,7 @@ body {
   position: relative;
 }
 
-/* Horizontal VHS scanlines + subtle tape flicker */
+/* Horizontal VHS scanlines & subtle tape flicker */
 body::before {
   content: "";
   position: fixed;
@@ -57,41 +57,36 @@ body::after {
 }
 
 @keyframes vhsTracking {
-  0% {
-    top: -12%;
-  }
-  100% {
-    top: 112%;
-  }
+  0% { top: -12%; }
+  100% { top: 112%; }
 }
 
 @keyframes vhsFlicker {
-  0% {
-    opacity: 0.94;
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0.96;
-  }
+  0% { opacity: 0.94; }
+  50% { opacity: 1; }
+  100% { opacity: 0.96; }
 }
 
 @keyframes vhsJitter {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-1.5px, 0.5px); }
+  40% { transform: translate(1.5px, -0.5px); }
+  60% { transform: translate(-1px, -0.5px); }
+  80% { transform: translate(1px, 0.5px); }
+}
+
+@keyframes slowCreepPulse {
   0%, 100% {
-    transform: translate(0, 0);
+    box-shadow:
+      0 0 32px rgba(0, 0, 0, 0.96),
+      0 0 18px rgba(150, 0, 24, 0.22);
+    border-color: #6e1c28;
   }
-  20% {
-    transform: translate(-1.5px, 0.5px);
-  }
-  40% {
-    transform: translate(1.5px, -0.5px);
-  }
-  60% {
-    transform: translate(-1px, -0.5px);
-  }
-  80% {
-    transform: translate(1px, 0.5px);
+  50% {
+    box-shadow:
+      0 0 42px rgba(0, 0, 0, 0.98),
+      0 0 30px rgba(190, 15, 40, 0.36);
+    border-color: #9e2335;
   }
 }
 
@@ -187,4 +182,45 @@ p {
   box-shadow:
     -3px 0 0 rgba(255, 0, 60, 0.65),
     3px 0 0 rgba(0, 240, 255, 0.65);
+}
+
+/* Ending B (pg07.html): Slow Dread */
+body.consumed-page {
+  background-color: #040305;
+}
+
+.terminal-box.consumed-box {
+  background-color: rgba(12, 8, 10, 0.96);
+  animation: slowCreepPulse 5.5s ease-in-out infinite;
+}
+
+.consumed-box .vhs-osd {
+  color: #ff6b7d;
+  text-shadow: 0 0 7px rgba(255, 75, 100, 0.45);
+}
+
+.consumed-box .alert-header {
+  background-color: #4a0612;
+  color: #ffd6dc;
+  letter-spacing: 3px;
+}
+
+.consumed-box .story-img {
+  filter: grayscale(42%) contrast(132%) brightness(78%);
+}
+
+.consumed-box p {
+  color: #d6c9cd;
+}
+
+.consumed-box .btn {
+  color: #ff8a98;
+  border-color: #6e2934;
+  background-color: #140b0e;
+}
+
+.consumed-box .btn:hover {
+  background-color: #b81d34;
+  color: #ffffff;
+  border-color: #ff526b;
 }
